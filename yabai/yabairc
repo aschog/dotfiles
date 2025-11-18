@@ -1,0 +1,3 @@
+# Set yabai to use the binary space partitioning (bsp) layout
+yabai -m config layout bsp
+

@@ -1,0 +1,13 @@
+{
+	"cli": {
+		"packageManager": "npm"
+	},
+	"telemetry": {
+		"machineId": "674fcf50-aad4-4811-b71c-7577dfccf8d9",
+		"enabled": true
+	},
+	"feedback": {
+		"firstCheckDate": 1731738079200,
+		"sevenDayFeedbackDate": 1732386053347
+	}
+}

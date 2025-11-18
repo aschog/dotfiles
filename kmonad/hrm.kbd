@@ -1,0 +1,49 @@
+
+(defcfg
+  input  (iokit-name "Apple Internal Keyboard / Trackpad")
+  output (kext)
+  fallthrough true
+  allow-cmd true
+)
+
+;; Physical source keys (home row + semicolon)
+(defsrc
+  f d s a j k l ; rmet caps F1 F2 F10 F11 F12
+)
+
+;; Home Row Mods (tap = letter, hold = modifier)
+(defalias
+  ;; Left hand
+  fmod (tap-hold-next-release 200 f met)
+  dmod (tap-hold-next-release 200 d alt)
+  smod (tap-hold-next-release 200 s ctl)
+  amod (tap-hold-next-release 200 a sft)
+
+  ;; Right hand
+  jmod (tap-hold-next-release 200 j met)
+  kmod (tap-hold-next-release 200 k alt)
+  lmod (tap-hold-next-release 200 l ctl)
+  smcl (tap-hold-next-release 200 ; sft)
+
+  ;; New remaps
+  rmet2esc esc
+  caps2bspc bspc
+ 
+  ;; Multimedia key aliases for use in layouts
+  volume-down KeyVolumeDown
+  volume-up   KeyVolumeUp
+  mute-key    KeyMute
+  brightness-down KeyBrightnessDown
+  brightness-up   KeyBrightnessUp
+
+)
+
+;; Base typing layer
+(deflayer base
+  @fmod @dmod @smod @amod @jmod @kmod @lmod @smcl @rmet2esc @caps2bspc
+    ;; Map the multimedia keys to their functions
+  ;; Replace 'vold volu mute brid briu' with the actual keys you want to use
+  ;; For example, if you want F11/F12 to be volume, you'd define them in defsrc.
+  @brightness-down @brightness-up @mute-key @volume-down @volume-up
+)
+
