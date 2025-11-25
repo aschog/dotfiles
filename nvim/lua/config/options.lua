@@ -3,3 +3,13 @@
 -- Add any additional options here
 -- vim.opt.number = false
 vim.opt.relativenumber = false
+
+vim.opt.fillchars = {
+  horiz = "━",
+  horizup = "┻",
+  horizdown = "┳",
+  vert = "┃",
+  vertleft = "┫",
+  vertright = "┣",
+  verthoriz = "╋",
+}
