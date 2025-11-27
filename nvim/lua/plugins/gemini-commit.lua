@@ -24,7 +24,13 @@ return {
           local curl = require("plenary.curl")
           local url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=" .. api_key
           
-          local prompt = "Write a concise and conventional commit message for the following git diff. Only output the commit message itself, no markdown formatting or explanation. The message should start with a type (feat, fix, chore, etc.).\n\n" .. diff
+          local prompt_file = vim.fn.stdpath("config") .. "/commit_message.promt"
+          local prompt_text = "Write a concise and conventional commit message for the following git diff. Only output the commit message itself, no markdown formatting or explanation. The message should start with a type (feat, fix, chore, etc.)."
+          if vim.fn.filereadable(prompt_file) == 1 then
+            prompt_text = table.concat(vim.fn.readfile(prompt_file), "\n")
+          end
+
+          local prompt = prompt_text .. "\n\n" .. diff
 
           curl.post(url, {
             body = vim.fn.json_encode({
