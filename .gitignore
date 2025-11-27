@@ -39,3 +39,11 @@ vendor/
 .cache/
 tags
 cscope.*
+
+# Local configuration
+configstore/
+github-copilot/
+
+# Zsh plugins
+zsh/plugins/zsh-autosuggestions/
+zsh/plugins/zsh-syntax-highlighting/
